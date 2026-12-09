@@ -1,6 +1,6 @@
 import { projects } from "../../config/projects";
 import { useReveal } from "../../lib/animations/useReveal";
-import { useTilt } from "../../lib/useTilt";
+import TiltCard from "../ui/TiltCard";
 
 /**
  * Sample-work gallery. Every card carries a mandatory concept label;
@@ -8,16 +8,23 @@ import { useTilt } from "../../lib/useTilt";
  */
 export default function Portfolio() {
   const ref = useReveal<HTMLElement>();
-  const tilt = useTilt<HTMLLIElement>();
 
   return (
     <section
       id="work"
       ref={ref}
       aria-labelledby="work-heading"
-      className="bg-ink py-24 text-ivory"
+      data-bg3d
+      className="relative bg-ink/65 py-24 text-ivory"
     >
-      <div className="container-page">
+      {/* CSS glow fallback when WebGL/reduced-motion disables the 3D layer */}
+      <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
+        <div
+          className="absolute top-1/4 right-[-8%] h-80 w-80 rounded-full opacity-25 blur-3xl"
+          style={{ background: "radial-gradient(circle, rgba(167,139,250,0.5), transparent 70%)" }}
+        />
+      </div>
+      <div className="container-page relative">
         <p data-reveal className="eyebrow text-mint">Selected work</p>
         <h2
           id="work-heading"
@@ -34,11 +41,11 @@ export default function Portfolio() {
 
         <ul className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {projects.map((project) => (
-            <li
+            <TiltCard
+              as="li"
               key={project.id}
               data-reveal
-              {...tilt}
-              className="tilt-card group overflow-hidden rounded-lg border border-white/10 bg-white/[0.03] transition-all duration-300 hover:border-mint/40"
+              className="group overflow-hidden rounded-lg border border-white/10 bg-white/[0.03] transition-all duration-300 hover:border-mint/40"
             >
               {/* AI-generated concept visual over a gradient fallback */}
               <div
@@ -70,7 +77,7 @@ export default function Portfolio() {
                   {project.description}
                 </p>
               </div>
-            </li>
+            </TiltCard>
           ))}
         </ul>
       </div>

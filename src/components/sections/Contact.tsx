@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Mail, MessageCircle, ArrowUpRight, Send } from "lucide-react";
 import { contact, whatsappLink } from "../../config/site";
 import { useReveal } from "../../lib/animations/useReveal";
+import TiltCard from "../ui/TiltCard";
 
 /**
  * Contact section — real, backend-free inquiry form.
@@ -66,7 +67,7 @@ export default function Contact() {
           </a>
 
           <ul data-reveal className="mt-10 grid gap-4 sm:grid-cols-2">
-            <li className="rounded-lg border border-ink/10 bg-white p-5">
+            <TiltCard as="li" className="rounded-lg border border-ink/10 bg-white p-5">
               <span aria-hidden className="flex h-10 w-10 items-center justify-center rounded-md bg-violet/25">
                 <Mail size={18} strokeWidth={1.75} />
               </span>
@@ -79,8 +80,8 @@ export default function Contact() {
               >
                 {contact.email}
               </a>
-            </li>
-            <li className="rounded-lg border border-ink/10 bg-white p-5">
+            </TiltCard>
+            <TiltCard as="li" className="rounded-lg border border-ink/10 bg-white p-5">
               <span aria-hidden className="flex h-10 w-10 items-center justify-center rounded-md bg-mint/30">
                 <MessageCircle size={18} strokeWidth={1.75} />
               </span>
@@ -95,7 +96,7 @@ export default function Contact() {
               >
                 {contact.whatsappDisplay}
               </a>
-            </li>
+            </TiltCard>
           </ul>
         </div>
 

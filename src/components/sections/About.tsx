@@ -1,4 +1,5 @@
 import { useReveal } from "../../lib/animations/useReveal";
+import TiltCard from "../ui/TiltCard";
 import { brand } from "../../config/site";
 
 /**
@@ -58,7 +59,8 @@ export default function About() {
               body: "You'll always know what's happening, what it costs, and what comes next.",
             },
           ].map((value) => (
-            <li
+            <TiltCard
+              as="li"
               key={value.title}
               data-reveal
               className="rounded-lg border border-ink/10 bg-white p-5 shadow-[var(--shadow-card)]"
@@ -69,7 +71,7 @@ export default function About() {
               <p className="mt-1.5 text-sm leading-relaxed text-ink/70">
                 {value.body}
               </p>
-            </li>
+            </TiltCard>
           ))}
         </ul>
       </div>

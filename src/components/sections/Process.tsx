@@ -1,4 +1,5 @@
 import { useReveal } from "../../lib/animations/useReveal";
+import TiltCard from "../ui/TiltCard";
 
 const steps = [
   {
@@ -37,9 +38,16 @@ export default function Process() {
       id="process"
       ref={ref}
       aria-labelledby="process-heading"
-      className="bg-ink py-24 text-ivory"
+      data-bg3d
+      className="relative bg-ink/65 py-24 text-ivory"
     >
-      <div className="container-page">
+      <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
+        <div
+          className="absolute bottom-0 left-[-10%] h-72 w-72 rounded-full opacity-25 blur-3xl"
+          style={{ background: "radial-gradient(circle, rgba(85,214,190,0.5), transparent 70%)" }}
+        />
+      </div>
+      <div className="container-page relative">
         <p data-reveal className="eyebrow text-mint">
           How we work
         </p>
@@ -53,10 +61,11 @@ export default function Process() {
 
         <ol className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
           {steps.map((step) => (
-            <li
+            <TiltCard
+              as="li"
               key={step.num}
               data-reveal
-              className="relative rounded-lg border border-white/10 bg-white/[0.03] p-5 transition-colors duration-300 hover:border-mint/40"
+              className="rounded-lg border border-white/10 bg-white/[0.03] p-5 transition-colors duration-300 hover:border-mint/40"
             >
               <span
                 aria-hidden
@@ -70,7 +79,7 @@ export default function Process() {
               <p className="mt-1.5 text-sm leading-relaxed text-ivory/65">
                 {step.body}
               </p>
-            </li>
+            </TiltCard>
           ))}
         </ol>
 
