@@ -9,7 +9,7 @@ import {
 } from "lucide-react";
 import { services } from "../../config/site";
 import { useReveal } from "../../lib/animations/useReveal";
-import { useTilt } from "../../lib/useTilt";
+import TiltCard from "../ui/TiltCard";
 
 const icons: Record<string, LucideIcon> = {
   PenTool,
@@ -22,7 +22,6 @@ const icons: Record<string, LucideIcon> = {
 
 export default function Services() {
   const ref = useReveal<HTMLElement>();
-  const tilt = useTilt<HTMLLIElement>();
 
   return (
     <section
@@ -49,11 +48,11 @@ export default function Services() {
           {services.map((service) => {
             const Icon = icons[service.icon];
             return (
-              <li
+              <TiltCard
+                as="li"
                 key={service.id}
                 data-reveal
-                {...tilt}
-                className="tilt-card group rounded-lg border border-ink/10 bg-white p-6 shadow-[var(--shadow-card)] transition-all duration-300 hover:shadow-[var(--shadow-card-hover)]"
+                className="group rounded-lg border border-ink/10 bg-white p-6 shadow-[var(--shadow-card)] transition-all duration-300 hover:shadow-[var(--shadow-card-hover)]"
               >
                 <span
                   aria-hidden
@@ -67,7 +66,7 @@ export default function Services() {
                 <p className="mt-2 text-sm leading-relaxed text-ink/70">
                   {service.description}
                 </p>
-              </li>
+              </TiltCard>
             );
           })}
         </ul>

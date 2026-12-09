@@ -15,10 +15,11 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    background-color: var(--color-ink);
   }
 
   body {
-    background-color: var(--color-ivory);
+    background-color: var(--color-ink);
     color: var(--color-ink);
     font-family: var(--font-body);
     -webkit-font-smoothing: antialiased;
