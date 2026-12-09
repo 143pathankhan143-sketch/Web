@@ -1,0 +1,80 @@
+/**
+ * Portfolio / sample-work data (docs/NEXORA_Project_Brief.md §6).
+ * Every item is concept work — labels are mandatory and must never be
+ * removed to imply paid client projects.
+ */
+
+export type Project = {
+  id: string;
+  title: string;
+  category: string;
+  description: string;
+  label: "Sample Concept" | "Demo Project" | "Concept Work";
+  /** AI-generated concept visual (public/images/work/). */
+  image: string;
+  /** CSS fallback shown while the image loads or if it fails. */
+  gradient: string;
+};
+
+export const projects: Project[] = [
+  {
+    id: "bakery-campaign",
+    image: "/images/work/bakery-promo.jpg",
+    title: "Bakery Promotional Campaign",
+    category: "Graphic Design",
+    description:
+      "A warm, appetizing poster series for a local bakery's seasonal offer.",
+    label: "Sample Concept",
+    gradient: "linear-gradient(135deg, #A78BFA 0%, #55D6BE 100%)",
+  },
+  {
+    id: "cafe-social",
+    image: "/images/work/cafe-social.jpg",
+    title: "Café Social Media Campaign",
+    category: "Social Media",
+    description:
+      "A month of coordinated posts for a café launch — stories, reels covers, and carousels.",
+    label: "Sample Concept",
+    gradient: "linear-gradient(135deg, #55D6BE 0%, #101014 120%)",
+  },
+  {
+    id: "restaurant-menu",
+    image: "/images/work/restaurant-menu.jpg",
+    title: "Restaurant Digital Menu",
+    category: "Web Design",
+    description:
+      "A mobile-first digital menu with QR entry for a dine-in restaurant.",
+    label: "Demo Project",
+    gradient: "linear-gradient(135deg, #101014 0%, #A78BFA 140%)",
+  },
+  {
+    id: "jewellery-ad",
+    image: "/images/work/jewellery-ad.jpg",
+    title: "Jewellery Advertising Creative",
+    category: "Graphic Design",
+    description:
+      "A festive advertising set for a jewellery store — elegant, high-contrast, print + social.",
+    label: "Sample Concept",
+    gradient: "linear-gradient(135deg, #F4F1EA 0%, #A78BFA 100%)",
+  },
+  {
+    id: "reel-concept",
+    image: "/images/work/reel-concept.jpg",
+    title: "Promotional Reel Concept",
+    category: "Video Editing",
+    description:
+      "A 30-second product reel with kinetic typography and beat-synced cuts.",
+    label: "Concept Work",
+    gradient: "linear-gradient(135deg, #A78BFA 0%, #101014 110%)",
+  },
+  {
+    id: "landing-page",
+    image: "/images/work/landing-page.jpg",
+    title: "Modern Business Landing Page",
+    category: "Web Development",
+    description:
+      "A conversion-focused landing page concept for an early-stage startup.",
+    label: "Demo Project",
+    gradient: "linear-gradient(135deg, #55D6BE 0%, #A78BFA 100%)",
+  },
+];

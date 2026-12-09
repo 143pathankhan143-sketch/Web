@@ -1,0 +1,45 @@
+/*
+ * Design tokens (docs/NEXORA_Project_Brief.md §4).
+ * Spacing scale is 4px-based; radii: sm 4, md 8, lg 16, xl 24.
+ */
+
+:root {
+  /* Color roles (also exposed to Tailwind via @theme in globals.css) */
+  --color-ink: #101014; /* main dark */
+  --color-ivory: #f4f1ea; /* light surface */
+  --color-violet: #a78bfa; /* accent 1 — primary CTAs */
+  --color-mint: #55d6be; /* accent 2 — secondary / hover */
+
+  /* Spacing scale (4px base) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-24: 96px;
+
+  /* Radius scale */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+
+  /* Shadows */
+  --shadow-card: 0 1px 2px rgba(16, 16, 20, 0.06), 0 8px 24px rgba(16, 16, 20, 0.06);
+  --shadow-card-hover: 0 2px 4px rgba(16, 16, 20, 0.08), 0 16px 40px rgba(16, 16, 20, 0.12);
+
+  /* Animation duration & easing presets */
+  --duration-fast: 150ms;
+  --duration-base: 250ms;
+  --duration-slow: 600ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+  /* Typography */
+  --font-display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --font-wordmark: "Syne", "Space Grotesk", system-ui, sans-serif;
+  --font-body: "Inter", "Segoe UI", system-ui, sans-serif;
+}

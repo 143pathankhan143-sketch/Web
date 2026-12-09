@@ -8,13 +8,13 @@ Documentation repo for the **NEXORA Digital Studio** website project (premium di
 
 | File | Role |
 | --- | --- |
-| `NEXORA_Project_Brief.md` | **Canonical source of truth** for the website project — brand, design system, tech stack, sections, standards, workflow, checklist. Read it fully before writing any website code. |
-| `free_ai_apis_complete.md` | Verified directory of free AI APIs/models (no-credit-card focus). Use it when the project needs AI capabilities; re-verify dates before relying on quotas. |
-| `archive/` | Superseded docs — **history only, never reference them as current.** |
+| `docs/NEXORA_Project_Brief.md` | **Canonical source of truth** for the website project — brand, design system, tech stack, sections, standards, workflow, checklist. Read it fully before writing any website code. |
+| `docs/free_ai_apis_complete.md` | Verified directory of free AI APIs/models (no-credit-card focus). Use it when the project needs AI capabilities; re-verify dates before relying on quotas. |
+| `docs/archive/` | Superseded docs — **history only, never reference them as current.** |
 
 ## 2. Hard rules (never violate)
 
-1. **One source of truth.** For NEXORA facts, only `NEXORA_Project_Brief.md` counts. If archived files disagree, the canonical brief wins.
+1. **One source of truth.** For NEXORA facts, only `docs/NEXORA_Project_Brief.md` counts. If archived files disagree, the canonical brief wins.
 2. **Honesty policy.** Never invent awards, years of experience, client names, testimonials, team size, office locations, or business outcomes. All portfolio pieces must be labelled *Sample Concept / Demo Project / Concept Work*.
 3. **No money, no publishing, no messages** without explicit owner approval: no paid services, no domain purchases, no live deploys, no sending emails/WhatsApp/external messages.
 4. **Secrets.** Never request, expose, or commit passwords, API keys, or OTPs. Contact details and form endpoints go in environment variables (Netlify dashboard), never hardcoded. `.env*` files must never be committed.
@@ -23,7 +23,7 @@ Documentation repo for the **NEXORA Digital Studio** website project (premium di
 
 ## 3. How to build the website (incremental — mandatory)
 
-**Never generate the entire website in one giant code dump.** Follow the 9-stage sequence in `NEXORA_Project_Brief.md` §10 (workspace audit → architecture proposal → foundation → core shell → 3D hero → content sections → motion polish → QA → Netlify preview), and pause for owner review at key milestones.
+**Never generate the entire website in one giant code dump.** Follow the 9-stage sequence in `docs/NEXORA_Project_Brief.md` §10 (workspace audit → architecture proposal → foundation → core shell → 3D hero → content sections → motion polish → QA → Netlify preview), and pause for owner review at key milestones.
 
 - Stack: React + Vite + TypeScript, Tailwind CSS (verify v4 docs), GSAP + ScrollTrigger, Motion for React, Three.js/R3F (hero only, lazy-loaded, WebGL fallback), Lenis (optional), Lucide.
 - Design tokens: `#101014`, `#F4F1EA`, `#A78BFA`, `#55D6BE`.
@@ -38,7 +38,7 @@ Documentation repo for the **NEXORA Digital Studio** website project (premium di
 
 ## 5. When using AI APIs
 
-Consult `free_ai_apis_complete.md` for no-card free tiers. Key cautions encoded there: GitHub Models is retired, Cerebras needs a card, Gemini free tier excludes Carbon/Argon/Neon and image models, and free-tier data may be used for training (Gemini, Mistral) — never send confidential/customer data through free APIs.
+Consult `docs/free_ai_apis_complete.md` for no-card free tiers. Key cautions encoded there: GitHub Models is retired, Cerebras needs a card, Gemini free tier excludes Carbon/Argon/Neon and image models, and free-tier data may be used for training (Gemini, Mistral) — never send confidential/customer data through free APIs.
 
 ## 6. Definition of done
 
