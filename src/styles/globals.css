@@ -1,0 +1,195 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+/* Brand colors available as utilities: bg-ink, text-ivory, bg-violet, ... */
+@theme {
+  --color-ink: #101014;
+  --color-ivory: #f4f1ea;
+  --color-violet: #a78bfa;
+  --color-mint: #55d6be;
+  --font-display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Inter", "Segoe UI", system-ui, sans-serif;
+  --font-wordmark: "Syne", "Space Grotesk", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-ivory);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-violet);
+    outline-offset: 3px;
+    border-radius: var(--radius-sm);
+  }
+}
+
+@layer components {
+  /* Skip link — first tab stop for keyboard users */
+  .skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    z-index: 100;
+    padding: var(--space-3) var(--space-6);
+    background: var(--color-violet);
+    color: var(--color-ink);
+    font-weight: 600;
+    border-radius: 0 0 var(--radius-md) 0;
+  }
+
+  .skip-link:focus {
+    left: 0;
+  }
+
+  .container-page {
+    width: 100%;
+    max-width: 1120px;
+    margin-inline: auto;
+    padding-inline: var(--space-6);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    min-height: 44px; /* touch target ≥ 44px */
+    padding: 0 var(--space-6);
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition:
+      transform var(--duration-fast) var(--ease-out),
+      background-color var(--duration-base) var(--ease-out),
+      border-color var(--duration-base) var(--ease-out),
+      color var(--duration-base) var(--ease-out);
+  }
+
+  .btn:active {
+    transform: translateY(1px);
+  }
+
+  .btn-primary {
+    background: var(--color-violet);
+    color: var(--color-ink);
+  }
+
+  .btn-primary:hover {
+    background: var(--color-mint);
+  }
+
+  .btn-secondary {
+    border: 1.5px solid rgba(244, 241, 234, 0.35);
+    color: var(--color-ivory);
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--color-mint);
+    color: var(--color-mint);
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+}
+
+/* 3D perspective tilt for cards (driven by useTilt CSS vars) */
+.tilt-card {
+  position: relative;
+  transform: perspective(900px)
+    rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  transition: transform var(--duration-fast) var(--ease-out);
+  will-change: transform;
+}
+
+.tilt-card:hover {
+  translate: 0 -4px;
+}
+
+/* Pointer-following sheen */
+.tilt-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(167, 139, 250, 0.16),
+    transparent 45%
+  );
+  opacity: 0;
+  transition: opacity var(--duration-base) var(--ease-out);
+}
+
+.tilt-card:hover::before {
+  opacity: 1;
+}
+
+/* Preloader letter-in animation */
+@keyframes letterIn {
+  from {
+    opacity: 0;
+    transform: translateY(110%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Blinking caret for the animated hero word */
+.cursor-blink {
+  display: inline-block;
+  margin-left: 2px;
+  font-weight: 400;
+  animation: caret-blink 1s steps(1, end) infinite;
+}
+
+@keyframes caret-blink {
+  0%,
+  50% {
+    opacity: 1;
+  }
+  50.01%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Respect reduced motion — disable animations/transitions globally */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
