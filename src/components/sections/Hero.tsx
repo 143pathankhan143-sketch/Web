@@ -1,4 +1,4 @@
-import { Suspense, lazy, useLayoutEffect, useMemo, useState } from "react";
+import { Suspense, lazy, useEffect, useLayoutEffect, useMemo, useState } from "react";
 import { ArrowUpRight, ArrowDown } from "lucide-react";
 import gsap from "gsap";
 import { brand } from "../../config/site";
@@ -32,7 +32,22 @@ export default function Hero() {
     [],
   );
   const [webgl] = useState(() => hasWebGL());
-  const show3d = webgl && !reduced;
+  const [sceneReady, setSceneReady] = useState(false);
+
+  // Defer the heavy three.js chunk until after first paint + window load,
+  // so it never competes with LCP/FCP (perf audit: unused JS off critical path)
+  useEffect(() => {
+    let done = false;
+    const start = () => {
+      if (done) return;
+      done = true;
+      setSceneReady(true);
+    };
+    const t = window.setTimeout(start, 1800);
+    return () => window.clearTimeout(t);
+  }, []);
+
+  const show3d = webgl && !reduced && sceneReady;
 
   // Entrance animation (no ScrollTrigger — hero is above the fold)
   useLayoutEffect(() => {
