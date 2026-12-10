@@ -92,7 +92,7 @@ export default function App() {
       {/* Dragon mascot overlay — floats above content, never blocks clicks */}
       <div
         aria-hidden
-        className="pointer-events-none fixed inset-0 z-30"
+        className="mascot-overlay pointer-events-none fixed inset-0 z-30"
       >
         {mascotReady && (
           <Suspense fallback={null}>
