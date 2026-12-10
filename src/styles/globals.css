@@ -194,3 +194,16 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ---------------------------------------------------------------------------
+ * Dragon mascot overlay — decorative only, must never receive pointers.
+ * R3F forces inline `pointer-events: auto` on its canvas divs, which beats
+ * the inherited `none` from the wrapper and would swallow every tap/click
+ * above page content (z-30): page scrolls, nothing else responds.
+ * A stylesheet rule with !important overrides inline styles, so pin the
+ * whole subtree to none.
+ * ------------------------------------------------------------------------- */
+.mascot-overlay,
+.mascot-overlay * {
+  pointer-events: none !important;
+}
