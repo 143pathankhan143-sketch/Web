@@ -9,9 +9,11 @@ import Process from "./components/sections/Process";
 import Contact from "./components/sections/Contact";
 import Preloader from "./components/ui/Preloader";
 import ScrollProgress from "./components/ui/ScrollProgress";
+import { isHardwareWebGL } from "./lib/gpu";
 import CustomCursor from "./components/ui/CustomCursor";
 // Code-split: three.js must never sit in the main bundle (FCP/TTI)
 const BackgroundScene = lazy(() => import("./components/canvas/BackgroundScene"));
+const DragonMascot = lazy(() => import("./components/canvas/DragonMascot"));
 
 /** Fine film-grain texture over the whole page (decorative, pointer-safe). */
 const GRAIN_URL =
@@ -22,6 +24,7 @@ export default function App() {
   // browser is idle — keeps shader compile off the critical path
   // (FCP/LCP/TTI stay clean;3D fades in once the page is interactive).
   const [bgReady, setBgReady] = useState(false);
+  const [mascotReady, setMascotReady] = useState(false);
   useEffect(() => {
     let cancelled = false;
     const start = () => {
@@ -38,13 +41,19 @@ export default function App() {
         ric.call(
           window,
           () => {
-            if (!cancelled) setBgReady(true);
+            if (cancelled) return;
+            setBgReady(true);
+            // Gate the mascot chunk on GPU tier — software renderers never
+            // even download it (probe has zero deps, runs here once).
+            setMascotReady(isHardwareWebGL());
           },
           { timeout: 5000 },
         );
       } else {
         window.setTimeout(() => {
-          if (!cancelled) setBgReady(true);
+          if (cancelled) return;
+          setBgReady(true);
+          setMascotReady(isHardwareWebGL());
         }, 2500);
       }
     };
@@ -76,6 +85,18 @@ export default function App() {
         {bgReady && (
           <Suspense fallback={null}>
             <BackgroundScene />
+          </Suspense>
+        )}
+      </div>
+
+      {/* Dragon mascot overlay — floats above content, never blocks clicks */}
+      <div
+        aria-hidden
+        className="pointer-events-none fixed inset-0 z-30"
+      >
+        {mascotReady && (
+          <Suspense fallback={null}>
+            <DragonMascot />
           </Suspense>
         )}
       </div>
