@@ -38,7 +38,7 @@ export default function Footer() {
           </p>
           <p>
             Labels on every piece show what it is: Sample Concept, Demo
-            Project, or Live Project.
+            Project, Client Project, or Live Project.
           </p>
         </div>
       </div>
