@@ -17,6 +17,8 @@ export type Project = {
     | "Client Project";
   /** Optional web-optimized video (public/videos/) shown instead of the image. */
   video?: string;
+  /** Optional live URL — shows a "Visit Site" link on the card. */
+  url?: string;
   /** AI-generated concept visual (public/images/work/). */
   image: string;
   /** CSS fallback shown while the image loads or if it fails. */
@@ -87,6 +89,7 @@ export const projects: Project[] = [
   {
     id: "super-jewellers",
     image: "/images/work/super-jewellers.jpg",
+    url: "https://143pathankhan143-sketch.github.io/Super-jewellers-web/",
     title: "Super Jewellers Website",
     category: "Web Design",
     description:
@@ -97,6 +100,7 @@ export const projects: Project[] = [
   {
     id: "sarda-dental",
     image: "/images/work/sarda-dental.jpg",
+    url: "https://143pathankhan143-sketch.github.io/dentel-clinics/",
     title: "Sarda Dental Care Website",
     category: "Web Design",
     description:
