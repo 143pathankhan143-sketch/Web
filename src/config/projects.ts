@@ -9,7 +9,14 @@ export type Project = {
   title: string;
   category: string;
   description: string;
-  label: "Sample Concept" | "Demo Project" | "Concept Work" | "Live Project";
+  label:
+    | "Sample Concept"
+    | "Demo Project"
+    | "Concept Work"
+    | "Live Project"
+    | "Client Project";
+  /** Optional web-optimized video (public/videos/) shown instead of the image. */
+  video?: string;
   /** AI-generated concept visual (public/images/work/). */
   image: string;
   /** CSS fallback shown while the image loads or if it fails. */
@@ -96,5 +103,16 @@ export const projects: Project[] = [
       "A live dental clinic website for Signal Camp, Latur — treatment guides, doctor profiles, and a WhatsApp appointment flow.",
     label: "Live Project",
     gradient: "linear-gradient(135deg, #205cba 0%, #55D6BE 100%)",
+  },
+  {
+    id: "property-reel",
+    image: "/images/work/property-reel.jpg",
+    video: "/videos/property-reel.mp4",
+    title: "2BHK Property Promotional Reel",
+    category: "Video Editing",
+    description:
+      "A vertical walkthrough reel for a Latur property listing — location overlays, captions, and a call-to-action end card.",
+    label: "Client Project",
+    gradient: "linear-gradient(135deg, #55D6BE 0%, #101014 120%)",
   },
 ];

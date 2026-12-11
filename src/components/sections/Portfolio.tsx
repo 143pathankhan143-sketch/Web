@@ -3,8 +3,9 @@ import { useReveal } from "../../lib/animations/useReveal";
 import TiltCard from "../ui/TiltCard";
 
 /**
- * Sample-work gallery. Every card carries a mandatory concept label;
- * visuals are CSS gradients standing in until licensed artwork exists.
+ * Work gallery. Every card carries a mandatory honesty label (concept,
+ * demo, client, or live); visuals are real screenshots, video posters,
+ * or CSS gradient fallbacks.
  */
 export default function Portfolio() {
   const ref = useReveal<HTMLElement>();
@@ -31,12 +32,11 @@ export default function Portfolio() {
           data-reveal
           className="mt-4 max-w-2xl font-display text-3xl font-bold sm:text-4xl"
         >
-          Concept pieces that show our range.
+          Work that shows our range.
         </h2>
         <p data-reveal className="mt-4 max-w-2xl text-sm text-ivory/60">
-          Every piece below is original concept work created by NEXORA — not
-          client projects. Real case studies will appear here as client work
-          ships.
+          Every piece is labelled so you know exactly what it is — a live
+          site, client work, or an original concept by NEXORA.
         </p>
 
         <ul className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -47,18 +47,31 @@ export default function Portfolio() {
               data-reveal
               className="group overflow-hidden rounded-lg border border-white/10 bg-white/[0.03] transition-all duration-300 hover:border-mint/40"
             >
-              {/* AI-generated concept visual over a gradient fallback */}
+              {/* Screenshot / video poster over a gradient fallback */}
               <div
                 aria-hidden
                 className="relative h-44 w-full overflow-hidden"
                 style={{ background: project.gradient }}
               >
-                <img
-                  src={project.image}
-                  alt=""
-                  loading="lazy"
-                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.05]"
-                />
+                {project.video ? (
+                  <video
+                    src={project.video}
+                    poster={project.image}
+                    muted
+                    loop
+                    autoPlay
+                    playsInline
+                    preload="metadata"
+                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.05]"
+                  />
+                ) : (
+                  <img
+                    src={project.image}
+                    alt=""
+                    loading="lazy"
+                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.05]"
+                  />
+                )}
                 <div className="absolute inset-0 bg-gradient-to-t from-ink/45 via-transparent to-transparent" />
               </div>
               <div className="p-5">
