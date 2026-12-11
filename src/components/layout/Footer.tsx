@@ -36,6 +36,14 @@ export default function Footer() {
           <p>
             © {year} {brand.name} {brand.descriptor}. All rights reserved.
           </p>
+          <p className="flex gap-4">
+            <a href="/privacy.html" className="transition-colors hover:text-mint">
+              Privacy Policy
+            </a>
+            <a href="/terms.html" className="transition-colors hover:text-mint">
+              Terms &amp; Conditions
+            </a>
+          </p>
           <p>
             Labels on every piece show what it is: Sample Concept, Demo
             Project, Client Project, or Live Project.
