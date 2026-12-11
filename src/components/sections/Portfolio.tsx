@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { projects } from "../../config/projects";
 import { useReveal } from "../../lib/animations/useReveal";
 import TiltCard from "../ui/TiltCard";
@@ -9,6 +10,21 @@ import TiltCard from "../ui/TiltCard";
  */
 export default function Portfolio() {
   const ref = useReveal<HTMLElement>();
+  const [videoOpen, setVideoOpen] = useState<string | null>(null);
+
+  /* Lightbox: Esc closes + lock background scroll while open */
+  useEffect(() => {
+    if (!videoOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setVideoOpen(null);
+    };
+    document.addEventListener("keydown", onKey);
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = "";
+    };
+  }, [videoOpen]);
 
   return (
     <section
@@ -49,21 +65,35 @@ export default function Portfolio() {
             >
               {/* Screenshot / video poster over a gradient fallback */}
               <div
-                aria-hidden
                 className="relative h-44 w-full overflow-hidden"
                 style={{ background: project.gradient }}
               >
                 {project.video ? (
-                  <video
-                    src={project.video}
-                    poster={project.image}
-                    muted
-                    loop
-                    autoPlay
-                    playsInline
-                    preload="metadata"
-                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.05]"
-                  />
+                  <button
+                    type="button"
+                    onClick={() => setVideoOpen(project.video ?? null)}
+                    aria-label={`Play ${project.title}`}
+                    className="block h-full w-full cursor-pointer"
+                  >
+                    <video
+                      src={project.video}
+                      poster={project.image}
+                      muted
+                      loop
+                      autoPlay
+                      playsInline
+                      preload="metadata"
+                      className="pointer-events-none h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.05]"
+                    />
+                    <span
+                      aria-hidden
+                      className="absolute inset-0 flex items-center justify-center"
+                    >
+                      <span className="flex h-12 w-12 items-center justify-center rounded-full border border-white/40 bg-ink/70 text-lg text-ivory backdrop-blur-sm transition-transform duration-300 group-hover:scale-110">
+                        ▶
+                      </span>
+                    </span>
+                  </button>
                 ) : (
                   <img
                     src={project.image}
@@ -72,7 +102,10 @@ export default function Portfolio() {
                     className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.05]"
                   />
                 )}
-                <div className="absolute inset-0 bg-gradient-to-t from-ink/45 via-transparent to-transparent" />
+                <div
+                  aria-hidden
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/45 via-transparent to-transparent"
+                />
               </div>
               <div className="p-5">
                 <div className="flex items-center justify-between gap-3">
@@ -105,6 +138,34 @@ export default function Portfolio() {
           ))}
         </ul>
       </div>
+
+      {videoOpen && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Video player"
+          onClick={() => setVideoOpen(null)}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4"
+        >
+          <div className="relative" onClick={(e) => e.stopPropagation()}>
+            <button
+              type="button"
+              onClick={() => setVideoOpen(null)}
+              aria-label="Close video"
+              className="absolute -top-12 right-0 flex h-10 w-10 items-center justify-center rounded-full border border-white/30 bg-ink/80 text-ivory transition-colors hover:border-mint hover:text-mint"
+            >
+              ✕
+            </button>
+            <video
+              src={videoOpen}
+              controls
+              autoPlay
+              playsInline
+              className="max-h-[78vh] w-auto max-w-[92vw] rounded-lg border border-white/10"
+            />
+          </div>
+        </div>
+      )}
     </section>
   );
 }
