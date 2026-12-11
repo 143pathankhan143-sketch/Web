@@ -119,4 +119,15 @@ export const projects: Project[] = [
     label: "Client Project",
     gradient: "linear-gradient(135deg, #55D6BE 0%, #101014 120%)",
   },
+  {
+    id: "latur-house-sale",
+    image: "/images/work/latur-house-sale.jpg",
+    video: "/videos/latur-house-sale-reel.mp4",
+    title: "House Sale Promotional Reel",
+    category: "Video Editing",
+    description:
+      "A Marathi house-sale reel for a Juna Osa Road, Latur listing — property highlights, plot and price cards, and a contact end card.",
+    label: "Client Project",
+    gradient: "linear-gradient(135deg, #F59E0B 0%, #101014 120%)",
+  },
 ];
