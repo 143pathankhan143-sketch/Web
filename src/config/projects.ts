@@ -9,7 +9,7 @@ export type Project = {
   title: string;
   category: string;
   description: string;
-  label: "Sample Concept" | "Demo Project" | "Concept Work";
+  label: "Sample Concept" | "Demo Project" | "Concept Work" | "Live Project";
   /** AI-generated concept visual (public/images/work/). */
   image: string;
   /** CSS fallback shown while the image loads or if it fails. */
@@ -76,5 +76,25 @@ export const projects: Project[] = [
       "A conversion-focused landing page concept for an early-stage startup.",
     label: "Demo Project",
     gradient: "linear-gradient(135deg, #55D6BE 0%, #A78BFA 100%)",
+  },
+  {
+    id: "super-jewellers",
+    image: "/images/work/super-jewellers.jpg",
+    title: "Super Jewellers Website",
+    category: "Web Design",
+    description:
+      "A live jewellery store website for Latur — catalogue with one-tap WhatsApp enquiries, custom-design atelier, and appointment booking.",
+    label: "Live Project",
+    gradient: "linear-gradient(135deg, #A78BFA 0%, #F4F1EA 100%)",
+  },
+  {
+    id: "sarda-dental",
+    image: "/images/work/sarda-dental.jpg",
+    title: "Sarda Dental Care Website",
+    category: "Web Design",
+    description:
+      "A live dental clinic website for Signal Camp, Latur — treatment guides, doctor profiles, and a WhatsApp appointment flow.",
+    label: "Live Project",
+    gradient: "linear-gradient(135deg, #205cba 0%, #55D6BE 100%)",
   },
 ];
