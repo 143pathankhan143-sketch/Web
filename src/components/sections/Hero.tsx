@@ -1,5 +1,6 @@
 import { useLayoutEffect, useMemo } from "react";
-import { ArrowUpRight, ArrowDown } from "lucide-react";
+import ArrowUpRight from "lucide-react/icons/arrow-up-right";
+import ArrowDown from "lucide-react/icons/arrow-down";
 import gsap from "gsap";
 import { brand } from "../../config/site";
 import AnimatedWord from "../ui/AnimatedWord";

@@ -1,5 +1,7 @@
 import { useState } from "react";
-import { Menu, X, ArrowUpRight } from "lucide-react";
+import Menu from "lucide-react/icons/menu";
+import X from "lucide-react/icons/x";
+import ArrowUpRight from "lucide-react/icons/arrow-up-right";
 import { brand, nav } from "../../config/site";
 
 export default function Navbar() {

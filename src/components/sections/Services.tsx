@@ -1,12 +1,10 @@
-import {
-  PenTool,
-  Share2,
-  Video,
-  Globe,
-  Boxes,
-  LayoutTemplate,
-  type LucideIcon,
-} from "lucide-react";
+import type { LucideIcon } from "lucide-react";
+import PenTool from "lucide-react/icons/pen-tool";
+import Share2 from "lucide-react/icons/share-2";
+import Video from "lucide-react/icons/video";
+import Globe from "lucide-react/icons/globe";
+import Boxes from "lucide-react/icons/boxes";
+import LayoutTemplate from "lucide-react/icons/layout-template";
 import { services } from "../../config/site";
 import { useReveal } from "../../lib/animations/useReveal";
 import TiltCard from "../ui/TiltCard";

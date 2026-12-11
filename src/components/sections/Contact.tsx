@@ -1,5 +1,8 @@
 import { useState } from "react";
-import { Mail, MessageCircle, ArrowUpRight, Send } from "lucide-react";
+import Mail from "lucide-react/icons/mail";
+import MessageCircle from "lucide-react/icons/message-circle";
+import ArrowUpRight from "lucide-react/icons/arrow-up-right";
+import Send from "lucide-react/icons/send";
 import { contact, whatsappLink } from "../../config/site";
 import { useReveal } from "../../lib/animations/useReveal";
 import TiltCard from "../ui/TiltCard";
