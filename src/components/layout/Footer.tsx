@@ -21,7 +21,7 @@ export default function Footer() {
               <li key={item.href}>
                 <a
                   href={item.href}
-                  className="text-sm text-ivory/70 transition-colors hover:text-mint"
+                  className="block py-1.5 text-sm text-ivory/70 transition-colors hover:text-mint"
                 >
                   {item.label}
                 </a>
@@ -32,15 +32,15 @@ export default function Footer() {
       </div>
 
       <div className="border-t border-white/10">
-        <div className="container-page flex flex-col gap-2 py-5 text-xs text-ivory/50 sm:flex-row sm:items-center sm:justify-between">
+        <div className="container-page flex flex-col gap-2 py-5 text-xs text-ivory/70 sm:flex-row sm:items-center sm:justify-between">
           <p>
             © {year} {brand.name} {brand.descriptor}. All rights reserved.
           </p>
           <p className="flex gap-4">
-            <a href="/privacy.html" className="transition-colors hover:text-mint">
+            <a href="/privacy.html" className="inline-flex items-center py-1.5 transition-colors hover:text-mint">
               Privacy Policy
             </a>
-            <a href="/terms.html" className="transition-colors hover:text-mint">
+            <a href="/terms.html" className="inline-flex items-center py-1.5 transition-colors hover:text-mint">
               Terms &amp; Conditions
             </a>
           </p>
@@ -52,14 +52,14 @@ export default function Footer() {
       </div>
 
       <div className="border-t border-white/5">
-        <div className="container-page py-3 text-[11px] text-ivory/40">
+        <div className="container-page py-3 text-[11px] text-ivory/60">
           <p>
             Dragon mascot:{" "}
             <a
               href="https://sketchfab.com/3d-models/none-82f393a2e6c048ad80c171ce3b3a7b87"
               target="_blank"
               rel="noreferrer"
-              className="underline transition-colors hover:text-mint"
+              className="inline-flex items-center py-1.5 underline transition-colors hover:text-mint"
             >
               &ldquo;European Dragon&rdquo; by Regina Cachoa
             </a>{" "}

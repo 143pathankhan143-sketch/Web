@@ -14,7 +14,7 @@ export default function About() {
       id="about"
       ref={ref}
       aria-labelledby="about-heading"
-      className="bg-ivory py-24"
+      className="bg-ivory py-24 [content-visibility:auto] [contain-intrinsic-size:auto_620px]"
     >
       <div className="container-page grid gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
         <div>

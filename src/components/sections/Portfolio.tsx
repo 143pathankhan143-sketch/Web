@@ -127,7 +127,7 @@ export default function Portfolio() {
                     href={project.url}
                     target="_blank"
                     rel="noreferrer"
-                    className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold tracking-wider text-mint uppercase transition-colors hover:text-violet"
+                    className="mt-3 inline-flex items-center gap-1.5 py-1.5 text-xs font-semibold tracking-wider text-mint uppercase transition-colors hover:text-violet"
                   >
                     Visit Site
                     <span aria-hidden>↗</span>
