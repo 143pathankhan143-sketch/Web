@@ -39,7 +39,7 @@ export default function Process() {
       ref={ref}
       aria-labelledby="process-heading"
       data-bg3d
-      className="relative bg-ink/65 py-24 text-ivory"
+      className="relative bg-ink/65 py-24 text-ivory [content-visibility:auto] [contain-intrinsic-size:auto_660px]"
     >
       <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
         <div

@@ -43,7 +43,7 @@ export default function Contact() {
       id="contact"
       ref={ref}
       aria-labelledby="contact-heading"
-      className="bg-ivory py-24"
+      className="bg-ivory py-24 [content-visibility:auto] [contain-intrinsic-size:auto_790px]"
     >
       <div className="container-page grid gap-12 lg:grid-cols-2 lg:gap-16">
         <div>

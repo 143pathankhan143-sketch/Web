@@ -103,7 +103,7 @@ export default function Hero() {
           </a>
         </div>
 
-        <p data-hero-anim className="mt-16 text-xs tracking-wide text-ivory/40">
+        <p data-hero-anim className="mt-16 text-xs tracking-wide text-ivory/65">
           Based in Latur, Maharashtra — working with businesses across India and
           beyond.
         </p>
