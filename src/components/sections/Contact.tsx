@@ -1,11 +1,9 @@
 import { useState } from "react";
-import Mail from "lucide-react/icons/mail";
-import MessageCircle from "lucide-react/icons/message-circle";
 import ArrowUpRight from "lucide-react/icons/arrow-up-right";
-import Send from "lucide-react/icons/send";
 import { contact, whatsappLink } from "../../config/site";
 import { useReveal } from "../../lib/animations/useReveal";
 import TiltCard from "../ui/TiltCard";
+import { GmailIcon, WhatsAppIcon } from "../icons/BrandIcons";
 
 /**
  * Contact section — real, backend-free inquiry form.
@@ -72,7 +70,7 @@ export default function Contact() {
           <ul data-reveal className="mt-10 grid gap-4 sm:grid-cols-2">
             <TiltCard as="li" className="rounded-lg border border-ink/10 bg-white p-5">
               <span aria-hidden className="flex h-10 w-10 items-center justify-center rounded-md bg-violet/25">
-                <Mail size={18} strokeWidth={1.75} />
+                <GmailIcon size={18} className="text-[#EA4335]" />
               </span>
               <p className="mt-3 text-xs font-semibold tracking-wider text-ink/50 uppercase">
                 Email
@@ -86,7 +84,7 @@ export default function Contact() {
             </TiltCard>
             <TiltCard as="li" className="rounded-lg border border-ink/10 bg-white p-5">
               <span aria-hidden className="flex h-10 w-10 items-center justify-center rounded-md bg-mint/30">
-                <MessageCircle size={18} strokeWidth={1.75} />
+                <WhatsAppIcon size={18} className="text-[#128C7E]" />
               </span>
               <p className="mt-3 text-xs font-semibold tracking-wider text-ink/50 uppercase">
                 WhatsApp
@@ -177,7 +175,7 @@ export default function Contact() {
               disabled={!valid}
               className="btn bg-mint text-ink transition-all hover:brightness-105 disabled:cursor-not-allowed disabled:opacity-40"
             >
-              <MessageCircle aria-hidden size={16} />
+              <WhatsAppIcon size={16} className="text-ink" />
               Send on WhatsApp
             </button>
             <button
@@ -186,7 +184,7 @@ export default function Contact() {
               disabled={!valid}
               className="btn btn-primary disabled:cursor-not-allowed disabled:opacity-40"
             >
-              <Send aria-hidden size={16} />
+              <GmailIcon size={16} className="text-[#EA4335]" />
               Send via Email
             </button>
           </div>
