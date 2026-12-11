@@ -36,7 +36,10 @@ export default function Footer() {
           <p>
             © {year} {brand.name} {brand.descriptor}. All rights reserved.
           </p>
-          <p>All portfolio pieces are labelled Sample Concept / Demo Project.</p>
+          <p>
+            Labels on every piece show what it is: Sample Concept, Demo
+            Project, or Live Project.
+          </p>
         </div>
       </div>
 
