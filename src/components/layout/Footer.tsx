@@ -39,6 +39,23 @@ export default function Footer() {
           <p>All portfolio pieces are labelled Sample Concept / Demo Project.</p>
         </div>
       </div>
+
+      <div className="border-t border-white/5">
+        <div className="container-page py-3 text-[11px] text-ivory/40">
+          <p>
+            Dragon mascot:{" "}
+            <a
+              href="https://sketchfab.com/3d-models/none-82f393a2e6c048ad80c171ce3b3a7b87"
+              target="_blank"
+              rel="noreferrer"
+              className="underline transition-colors hover:text-mint"
+            >
+              &ldquo;European Dragon&rdquo; by Regina Cachoa
+            </a>{" "}
+            on Sketchfab (CC BY4.0)
+          </p>
+        </div>
+      </div>
     </footer>
   );
 }
