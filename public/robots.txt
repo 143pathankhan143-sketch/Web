@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://pathankhan-portfolio.netlify.app/sitemap.xml
+Sitemap: https://143pathankhan143-sketch.github.io/Web/sitemap.xml

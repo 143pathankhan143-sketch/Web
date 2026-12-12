@@ -4,6 +4,7 @@ import tailwindcss from "@tailwindcss/vite";
 
 // https://vite.dev/config/
 export default defineConfig({
+  base: "/Web/", // GitHub project pages: username.github.io/Web/
   plugins: [react(), tailwindcss()],
   build: {
     sourcemap: true, // referenced via sourceMappingURL (repo is public; no secrets)
