@@ -83,7 +83,7 @@ function Dragon({
   reduced: boolean;
   fps: number;
 }) {
-  const gltf = useLoader(GLTFLoader, "/models/dragon-v2.glb");
+  const gltf = useLoader(GLTFLoader, `${import.meta.env.BASE_URL}models/dragon-v2.glb`);
   const groupRef = useRef<THREE.Group>(null);
   const uniRef = useRef<ReturnType<typeof buildUniforms> | null>(null);
 

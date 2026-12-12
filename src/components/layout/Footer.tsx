@@ -37,10 +37,10 @@ export default function Footer() {
             © {year} {brand.name} {brand.descriptor}. All rights reserved.
           </p>
           <p className="flex gap-4">
-            <a href="/privacy.html" className="inline-flex items-center py-1.5 transition-colors hover:text-mint">
+            <a href={`${import.meta.env.BASE_URL}privacy.html`} className="inline-flex items-center py-1.5 transition-colors hover:text-mint">
               Privacy Policy
             </a>
-            <a href="/terms.html" className="inline-flex items-center py-1.5 transition-colors hover:text-mint">
+            <a href={`${import.meta.env.BASE_URL}terms.html`} className="inline-flex items-center py-1.5 transition-colors hover:text-mint">
               Terms &amp; Conditions
             </a>
           </p>

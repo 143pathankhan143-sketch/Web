@@ -76,8 +76,8 @@ export default function Portfolio() {
                     className="block h-full w-full cursor-pointer"
                   >
                     <video
-                      src={project.video}
-                      poster={project.image}
+                      src={`${import.meta.env.BASE_URL}${project.video.slice(1)}`}
+                      poster={`${import.meta.env.BASE_URL}${project.image.slice(1)}`}
                       muted
                       loop
                       autoPlay
@@ -96,7 +96,7 @@ export default function Portfolio() {
                   </button>
                 ) : (
                   <img
-                    src={project.image}
+                    src={`${import.meta.env.BASE_URL}${project.image.slice(1)}`}
                     alt=""
                     loading="lazy"
                     className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.05]"
@@ -157,7 +157,7 @@ export default function Portfolio() {
               ✕
             </button>
             <video
-              src={videoOpen}
+              src={`${import.meta.env.BASE_URL}${videoOpen.slice(1)}`}
               controls
               autoPlay
               playsInline
