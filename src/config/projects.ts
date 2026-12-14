@@ -130,4 +130,15 @@ export const projects: Project[] = [
     label: "Client Project",
     gradient: "linear-gradient(135deg, #F59E0B 0%, #101014 120%)",
   },
+  {
+    id: "laturiya-dental",
+    image: "/images/work/laturiya-dental.jpg",
+    title: "Laturiya Dental Care Website",
+    category: "Web Design",
+    description:
+      "A dental clinic site for MG Road, Latur — flip-card treatment guides, a before-and-after gallery, doctor profiles, and one-tap call or WhatsApp appointments.",
+    label: "Live Project",
+    url: "https://143pathankhan143-sketch.github.io/Laturiya-dental-clinic/",
+    gradient: "linear-gradient(135deg, #0B2545 0%, #38BDF8 120%)",
+  },
 ];
