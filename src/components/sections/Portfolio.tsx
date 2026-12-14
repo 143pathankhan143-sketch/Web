@@ -8,20 +8,19 @@ import TiltCard from "../ui/TiltCard";
  * demo, client, or live); visuals are real screenshots, video posters,
  * or CSS gradient fallbacks.
  */
-/** One project per line, real work first: dental sites, other live sites, videos, concepts. */
-const LINE_ORDER = [
-  "laturiya-dental",
-  "sarda-dental",
-  "super-jewellers",
-  "property-reel",
-  "latur-house-sale",
-];
-const lineRank = (id: string) => {
-  const i = LINE_ORDER.indexOf(id);
-  return i === -1 ? LINE_ORDER.length : i;
+/**
+ * Grouped order ("line by line"): dental sites first, then other live
+ * sites (clinics, stores), then client videos, then concepts last.
+ */
+const DENTAL_IDS = ["laturiya-dental", "sarda-dental"];
+const groupRank = (project: (typeof projects)[number]) => {
+  if (DENTAL_IDS.includes(project.id)) return 0;
+  if (project.label === "Live Project") return 1;
+  if (project.video) return 2;
+  return 3;
 };
 const orderedProjects = [...projects].sort(
-  (a, b) => lineRank(a.id) - lineRank(b.id),
+  (a, b) => groupRank(a) - groupRank(b),
 );
 
 export default function Portfolio() {
@@ -71,17 +70,17 @@ export default function Portfolio() {
           site, client work, or an original concept by NEXORA.
         </p>
 
-        <ul className="mt-12 grid gap-6">
+        <ul className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {orderedProjects.map((project) => (
             <TiltCard
               as="li"
               key={project.id}
               data-reveal
-              className="group flex flex-col overflow-hidden rounded-lg border border-white/10 bg-white/[0.03] transition-all duration-300 hover:border-mint/40 sm:flex-row"
+              className="group overflow-hidden rounded-lg border border-white/10 bg-white/[0.03] transition-all duration-300 hover:border-mint/40"
             >
               {/* Screenshot / video poster over a gradient fallback */}
               <div
-                className="relative h-44 w-full overflow-hidden sm:h-auto sm:min-h-[210px] sm:w-2/5"
+                className="relative h-44 w-full overflow-hidden"
                 style={{ background: project.gradient }}
               >
                 {project.video ? (
