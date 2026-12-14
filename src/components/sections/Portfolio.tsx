@@ -8,6 +8,22 @@ import TiltCard from "../ui/TiltCard";
  * demo, client, or live); visuals are real screenshots, video posters,
  * or CSS gradient fallbacks.
  */
+/** One project per line, real work first: dental sites, other live sites, videos, concepts. */
+const LINE_ORDER = [
+  "laturiya-dental",
+  "sarda-dental",
+  "super-jewellers",
+  "property-reel",
+  "latur-house-sale",
+];
+const lineRank = (id: string) => {
+  const i = LINE_ORDER.indexOf(id);
+  return i === -1 ? LINE_ORDER.length : i;
+};
+const orderedProjects = [...projects].sort(
+  (a, b) => lineRank(a.id) - lineRank(b.id),
+);
+
 export default function Portfolio() {
   const ref = useReveal<HTMLElement>();
   const [videoOpen, setVideoOpen] = useState<string | null>(null);
@@ -55,17 +71,17 @@ export default function Portfolio() {
           site, client work, or an original concept by NEXORA.
         </p>
 
-        <ul className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {projects.map((project) => (
+        <ul className="mt-12 grid gap-6">
+          {orderedProjects.map((project) => (
             <TiltCard
               as="li"
               key={project.id}
               data-reveal
-              className="group overflow-hidden rounded-lg border border-white/10 bg-white/[0.03] transition-all duration-300 hover:border-mint/40"
+              className="group flex flex-col overflow-hidden rounded-lg border border-white/10 bg-white/[0.03] transition-all duration-300 hover:border-mint/40 sm:flex-row"
             >
               {/* Screenshot / video poster over a gradient fallback */}
               <div
-                className="relative h-44 w-full overflow-hidden"
+                className="relative h-44 w-full overflow-hidden sm:h-auto sm:min-h-[210px] sm:w-2/5"
                 style={{ background: project.gradient }}
               >
                 {project.video ? (
