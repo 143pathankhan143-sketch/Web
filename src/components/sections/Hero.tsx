@@ -69,11 +69,6 @@ export default function Hero() {
       </div>
 
       <div className="container-page relative z-10 flex min-h-[88vh] flex-col justify-center py-24">
-        <p data-hero-anim className="eyebrow text-mint">
-          <span className="inline-block h-2 w-2 rounded-full bg-mint" aria-hidden />
-          {brand.tagline}
-        </p>
-
         <h1
           id="hero-heading"
           data-hero-anim
